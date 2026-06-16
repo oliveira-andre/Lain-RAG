@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+.env.*
+neo4j/
+import/
+Lain/
+.playwright-mcp/
+.DS_Store
+CLAUDE.md
+Dockerfile
+.dockerignore
+docker-compose.yml

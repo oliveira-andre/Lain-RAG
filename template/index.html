@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Copland OS Enterprise — Communication Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=EB+Garamond:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ambient background: the Copland OS logo watermark ===== -->
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ===== top navigation ===== -->
+  <header class="navi-bar">
+    <div class="navi-brand">
+      <span class="navi-glyph" aria-hidden="true">
+        <!-- Copland OS Enterprise emblem — traced 1:1 from the console ASCII logo -->
+        <svg viewBox="0 0 31 14" width="71" height="32" fill="currentColor">
+          <path d="M15 0h2v1h-2z M15 1h2v1h-2z M7 2h1v1h-1z M11 2h10v1h-10z M23 2h2v1h-2z M4 3h11v1h-11z M16 3h12v1h-12z M2 4h4v1h-4z M8 4h3v1h-3z M14 4h4v1h-4z M20 4h4v1h-4z M25 4h5v1h-5z M0 5h4v1h-4z M7 5h3v1h-3z M12 5h7v1h-7z M21 5h4v1h-4z M28 5h3v1h-3z M0 6h4v1h-4z M7 6h3v1h-3z M12 6h7v1h-7z M21 6h4v1h-4z M28 6h3v1h-3z M1 7h4v1h-4z M7 7h4v1h-4z M14 7h4v1h-4z M20 7h4v1h-4z M27 7h3v1h-3z M3 8h10v1h-10z M18 8h11v1h-11z M1 9h4v1h-4z M6 9h3v1h-3z M10 9h5v1h-5z M16 9h5v1h-5z M23 9h3v1h-3z M27 9h3v1h-3z M12 10h3v1h-3z M16 10h3v1h-3z M12 11h3v1h-3z M16 11h3v1h-3z M6 12h4v1h-4z M12 12h3v1h-3z M16 12h4v1h-4z M21 12h4v1h-4z M8 13h6v1h-6z M18 13h6v1h-6z"/>
+        </svg>
+      </span>
+    </div>
+    <nav class="navi-links">
+      <a href="#" data-page="status">Status</a>
+      <a href="#" data-page="passes">AI Lain Passes</a>
+      <a href="#" data-page="about">About</a>
+    </nav>
+  </header>
+
+  <!-- ===== work area ===== -->
+  <main class="desk">
+
+    <!-- ---------- LEFT: chat window ---------- -->
+    <section class="win win-chat">
+      <div class="title-bar">
+        <span class="title-controls"><i>_</i><i>□</i><i>×</i></span>
+        <span class="title-fill" aria-hidden="true">==================================================</span>
+        <span class="title-label">[chat]</span>
+        <span class="title-fill" aria-hidden="true">==================================================</span>
+      </div>
+
+      <div class="win-body term-body" id="chatLog">
+        <pre class="ascii-logo">               ##
+               ##
+       #   ##########  ##
+    ########### ############
+  ####  ###   ####  #### #####
+####   ###  #######  ####   ###
+####   ###  #######  ####   ###
+ ####  ####   ####  ####   ###
+   ##########     ###########
+ #### ### ##### #####  ### ###
+            ### ###
+            ### ###
+      ####  ### #### ####
+        ######    ######</pre>
+
+        <div class="term-head">
+          <p class="t-bright">COMMUNICATION CONSOLE v1.0.5</p>
+          <p class="t-dim">For Copland OS Enterprise</p>
+          <p>&nbsp;</p>
+          <p>Porfile . . . <span class="t-bright">autoconfigure.cf</span></p>
+          <p>Connecting to . . . <span class="t-bright">218.322.318.1</span></p>
+          <p class="t-ok">Connected!</p>
+          <p>&nbsp;</p>
+        </div>
+
+        <div class="messages" id="messages"><!-- chat injected here --></div>
+      </div>
+
+      <div class="chat-input">
+        <textarea id="chatField" rows="1" placeholder="present day. present time..."></textarea>
+        <button class="ico-btn" id="btnClear" title="Clear">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 7h12M9 7V5h6v2M8 7l1 12h6l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="ico-btn ico-send" id="btnSend" title="Send">send</button>
+      </div>
+    </section>
+
+    <!-- ---------- RIGHT: stacked panels ---------- -->
+    <aside class="side-stack">
+
+      <!-- video -->
+      <section class="win win-video">
+        <div class="title-bar">
+          <span class="title-controls"><i>_</i><i>□</i><i>×</i></span>
+          <span class="title-fill" aria-hidden="true">==================================================</span>
+          <span class="title-label">[video]</span>
+          <span class="title-fill" aria-hidden="true">==================================================</span>
+        </div>
+        <div class="win-body video-body" id="videoBody">
+          <div class="video-placeholder">
+            <img src="./gifs/initial.gif" />
+          </div>
+        </div>
+      </section>
+
+      <!-- console / log -->
+      <section class="win win-console">
+        <div class="title-bar">
+          <span class="title-controls"><i>_</i><i>□</i><i>×</i></span>
+          <span class="title-fill" aria-hidden="true">==================================================</span>
+          <span class="title-label">[Console]</span>
+          <span class="title-fill" aria-hidden="true">==================================================</span>
+        </div>
+        <div class="win-body term-body console-body">
+          <p>Porfile . . . <span class="t-bright">autoconfigure.cf</span></p>
+          <p>Connecting to . . . <span class="t-bright">218.322.318.1</span></p>
+          <p class="t-ok">Connected!</p>
+          <p class="t-dim" id="consoleTick">&gt; awaiting protocol seven . . .</p>
+        </div>
+      </section>
+
+      <!-- audio wave -->
+      <section class="win win-wave">
+        <div class="title-bar">
+          <span class="title-controls"><i>_</i><i>□</i><i>×</i></span>
+          <span class="title-fill" aria-hidden="true">==================================================</span>
+          <span class="title-label">[Console]</span>
+          <span class="title-fill" aria-hidden="true">==================================================</span>
+        </div>
+        <div class="win-body wave-body">
+          <canvas id="waveCanvas"></canvas>
+          <span class="wave-label" id="waveLabel">idle</span>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- ===== bottom status bar ===== -->
+  <footer class="status-bar">
+    <div class="status-cell" id="connCell">Connection: <b>OK</b></div>
+    <div class="status-cell">User: <b>Cosmo</b></div>
+    <div class="status-cell">Language: <b>English</b></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

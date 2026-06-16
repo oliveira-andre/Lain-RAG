@@ -1,0 +1,8 @@
+node_modules/
+
+Lain/
+neo4j/
+.playwright-mcp/
+
+.env
+.env.*
