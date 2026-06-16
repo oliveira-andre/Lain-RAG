@@ -7,7 +7,7 @@ Also tried to make the frontend to look like the old and abandoned Lain AI.
 
 Run docker container
 ```
-docker-compose up --d --build
+docker-compose up -d --build
 ```
 
 And visit `http://localhost:3060`
