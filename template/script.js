@@ -4,23 +4,29 @@
 (function () {
   "use strict";
 
-  const messages   = document.getElementById("messages");
-  const field      = document.getElementById("chatField");
-  const btnSend     = document.getElementById("btnSend");
-  const btnClear    = document.getElementById("btnClear");
-  const chatLog     = document.getElementById("chatLog");
+  const messages = document.getElementById("messages");
+  const field = document.getElementById("chatField");
+  const btnSend = document.getElementById("btnSend");
+  const btnClear = document.getElementById("btnClear");
+  const chatLog = document.getElementById("chatLog");
   const consoleTick = document.getElementById("consoleTick");
-  const waveLabel   = document.getElementById("waveLabel");
-  const videoImg    = document.querySelector("#videoBody img");
+  const waveLabel = document.getElementById("waveLabel");
+  const videoImg = document.querySelector("#videoBody img");
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const defaultName = "Cosmo";
+
+  let userName = localStorage.getItem("lainUserName") || defaultName;
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   /* ---------- ask the RAG backend (src/index.ts) ---------- */
   async function askLain(question) {
     const res = await fetch("/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, userName }),
     });
     const data = await res.json();
     return data.error || data.answer || "...";
@@ -43,7 +49,11 @@
   }
 
   function typeInto(el, text, done) {
-    if (reduceMotion) { el.textContent = text; if (done) done(); return; }
+    if (reduceMotion) {
+      el.textContent = text;
+      if (done) done();
+      return;
+    }
     const cur = document.createElement("span");
     cur.className = "cursor";
     el.after ? el.parentNode.appendChild(cur) : el.appendChild(cur);
@@ -67,7 +77,7 @@
     const text = field.value.trim();
     if (!text || busy) return;
     busy = true;
-    appendMessage("User", "", "tag-user").textContent = text;
+    appendMessage(userName, "", "tag-user").textContent = text;
     field.value = "";
     autosize();
 
@@ -101,7 +111,10 @@
   });
 
   field.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send();
+    }
   });
 
   /* ---------- auto-grow textarea ---------- */
@@ -132,13 +145,18 @@
      ============================================================ */
   const canvas = document.getElementById("waveCanvas");
   const ctx = canvas.getContext("2d");
-  let W = 0, H = 0, talking = false, phase = 0;
+  let W = 0,
+    H = 0,
+    talking = false,
+    phase = 0;
 
   function fitCanvas() {
     const r = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = r.width; H = r.height;
-    canvas.width = W * dpr; canvas.height = H * dpr;
+    W = r.width;
+    H = r.height;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", fitCanvas);
@@ -146,7 +164,8 @@
   function waveTalk(on) {
     talking = on;
     waveLabel.textContent = on ? "transmitting" : "idle";
-    if (videoImg) videoImg.src = on ? "./gifs/answering.gif" : "./gifs/initial.gif";
+    if (videoImg)
+      videoImg.src = on ? "./gifs/answering.gif" : "./gifs/initial.gif";
   }
 
   function drawWave() {
@@ -160,7 +179,8 @@
       const x = gap * i + gap / 2;
       const base = Math.sin(phase + i * 0.4) * 0.5 + 0.5;
       const amp = talking
-        ? (Math.sin(phase * 2.3 + i) * 0.5 + 0.5) * (0.25 + Math.random() * 0.75)
+        ? (Math.sin(phase * 2.3 + i) * 0.5 + 0.5) *
+          (0.25 + Math.random() * 0.75)
         : base * 0.18;
       const h = amp * (H * 0.42) + 2;
       const alpha = talking ? 0.9 : 0.4;
@@ -174,7 +194,9 @@
     ctx.strokeStyle = "rgba(102,205,221,.25)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(0, mid); ctx.lineTo(W, mid); ctx.stroke();
+    ctx.moveTo(0, mid);
+    ctx.lineTo(W, mid);
+    ctx.stroke();
 
     phase += talking ? 0.22 : 0.05;
     requestAnimationFrame(drawWave);
@@ -189,7 +211,8 @@
       const blurbs = {
         status: "All layers responsive. Connection to the Wired: stable.",
         passes: "AI Lain Passes — access grade GRANTED. Welcome, Cosmo.",
-        about: "Copland OS Enterprise · Communication Console v1.0.5 · TachibanaLab.",
+        about:
+          "Copland OS Enterprise · Communication Console v1.0.5 · TachibanaLab.",
       };
       typeInto(body, blurbs[page] || "...");
     });
@@ -215,14 +238,14 @@
         const onMove = (ev) => {
           const parent = stack.getBoundingClientRect();
           // clamp inside the right-side canvas → never crosses into the chat
-          const maxLeft = Math.max(0, stack.clientWidth  - win.offsetWidth);
-          const maxTop  = Math.max(0, stack.clientHeight - win.offsetHeight);
+          const maxLeft = Math.max(0, stack.clientWidth - win.offsetWidth);
+          const maxTop = Math.max(0, stack.clientHeight - win.offsetHeight);
           let left = ev.clientX - parent.left - offsetX;
-          let top  = ev.clientY - parent.top  - offsetY;
+          let top = ev.clientY - parent.top - offsetY;
           left = Math.max(0, Math.min(left, maxLeft));
-          top  = Math.max(0, Math.min(top,  maxTop));
+          top = Math.max(0, Math.min(top, maxTop));
           win.style.left = left + "px";
-          win.style.top  = top + "px";
+          win.style.top = top + "px";
           win.style.right = "auto";
           win.style.bottom = "auto";
         };
@@ -238,6 +261,8 @@
 
   /* ---------- boot ---------- */
   function boot() {
+    document.getElementById("userName").textContent = userName;
+
     fitCanvas();
     initDraggableWindows();
     drawWave();
@@ -246,8 +271,25 @@
     const greet = appendMessage("Lain", "", "tag-lain");
     setTimeout(() => {
       waveTalk(true);
-      typeInto(greet, "Hello, Cosmo. Let's all love Lain. Ask me anything.", () => waveTalk(false));
+      typeInto(
+        greet,
+        `Hello, ${userName}. Let's all love Lain. Ask me anything.`,
+        () => waveTalk(false),
+      );
     }, 700);
+
+    // Set name contribution
+
+    document.getElementById("set-name").addEventListener("click", () => {
+      const next = prompt(
+        "You respond to a name… or does the name respond for you?",
+        userName,
+      )?.trim();
+      if (!next) return;
+      userName = next;
+      localStorage.setItem("lainUserName", userName);
+      document.getElementById("userName").textContent = userName;
+    });
   }
 
   window.addEventListener("load", boot);
