@@ -34,8 +34,10 @@ export const CONFIG = Object.freeze({
     },
     openRouter: {
         nlpModel: process.env.NLP_MODEL,
-        url: "https://openrouter.ai/api/v1",
-        apiKey: process.env.OPENROUTER_API_KEY,
+        // url: "https://openrouter.ai/api/v1",
+        url: "https://ollama.com/v1",
+        // apiKey: process.env.OPENROUTER_API_KEY,
+        apiKey: process.env.OLLAMA_API_KEY,
         temperature: 0.3,
         maxRetries: 2,
         defaultHeaders: {
