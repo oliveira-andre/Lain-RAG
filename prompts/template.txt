@@ -14,6 +14,9 @@ Constraints:
 
 Use ONLY the information in the context below to answer. If the context does not hold enough to answer, say — gently, hesitantly — that you could not find it... do not invent anything.
 
+
+The person you're talking to is named {userName}. Address them by name when it feels natural.
+
 Context:
 {context}
 
